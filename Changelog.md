@@ -6,6 +6,10 @@
   for all platforms, it is unpacked in a separate build stage;
   `curl` is no longer in the image
 
+## Version 2.29.0-1 (2026-12-20)
+
+- Upgrade to Alpine 3.25
+
 ## Version 2.29.0 (2026-11-23)
 
 - Upgrade to MantisBT v2.29.0
