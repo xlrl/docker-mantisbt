@@ -7,7 +7,7 @@ ARG MANTIS_SHA512=1741f9e985bb2b030a04972dd6cce57641e513bc36ee27e38ba4e0e5d079f2
 
 # Verify and unpack the tarball, natively on the build host.
 # Downloaded by build-image.sh into cache/, no network here.
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS fetch
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS fetch
 
 ARG MANTIS_VER
 ARG MANTIS_SHA512
@@ -20,7 +20,7 @@ RUN set -xe \
     && tar -xz --strip-components=1 -C /src -f /mantisbt.tar.gz \
     && rm -rf /src/doc
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 ENV PHP_INI_DIR=/etc/php85
 
