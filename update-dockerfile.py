@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 import io
 import re
+import subprocess
 import tarfile
 from argparse import ArgumentParser
 
@@ -112,6 +113,13 @@ def patch_file(filepath: str, t_new: str, t_old: str):
         logline("Updated")
 
 
+def run_uv_lock_upgrade() -> None:
+    # upgrade helper script deps
+    log("Run uv lock --upgrade...")
+    subprocess.run(["uv", "lock", "--upgrade"], check=True, capture_output=True)
+    logline("Done")
+
+
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument(
@@ -123,6 +131,12 @@ if __name__ == "__main__":
         action="store_true",
         default=False,
         help="Do not update Alpine and PHP to the latest versions",
+    )
+    parser.add_argument(
+        "--keep-dependencies",
+        action="store_true",
+        default=False,
+        help="Do not upgrade the locked Python dependencies",
     )
 
     args = parser.parse_args()
@@ -156,3 +170,6 @@ if __name__ == "__main__":
     with open(version_path, "r") as file:
         v_old = file.read()
     patch_file(version_path, m.group(1) + "\n", v_old)
+
+    if not args.keep_dependencies:
+        run_uv_lock_upgrade()

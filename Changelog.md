@@ -5,6 +5,7 @@
 - `build-image.sh` downloads and verifies the tarball once into `cache/`
   for all platforms, it is unpacked in a separate build stage;
   `curl` is no longer in the image
+- `update-dockerfile.py` also upgrades the locked Python dependencies; `--keep-dependencies` skips that
 
 ## Version 2.29.0-1 (2026-12-20)
 
